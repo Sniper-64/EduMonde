@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMonde - Diagnostic Progress</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #32b5f7;
+            --light-blue: #e0f2fe;
+            --text-dark: #1a1a1a;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --bg-page: #f8fafc;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* --- Progress Section --- */
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .step-info h2 {
+            font-size: 11px;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 4px 0;
+        }
+
+        .step-info p {
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0;
+            color: #4b5563;
+        }
+
+        .percent {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 20%;
+            height: 100%;
+            background: var(--primary-blue);
+        }
+
+        /* --- Main Card --- */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        h1 {
+            font-size: 22px;
+            margin: 0 0 10px 0;
+            color: var(--text-dark);
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* --- Selectable Options --- */
+        .option-card {
+            display: flex;
+            align-items: flex-start;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-card:hover {
+            border-color: var(--primary-blue);
+            background-color: #f0f9ff;
+        }
+
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .icon-box i {
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        .option-content h3 {
+            font-size: 15px;
+            margin: 0 0 4px 0;
+            color: var(--text-dark);
+        }
+
+        .option-content p {
+            font-size: 13px;
+            margin: 0;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* --- Info Box --- */
+        .info-box {
+            background-color: #f0f9ff;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .info-box i {
+            color: var(--primary-blue);
+            font-size: 16px;
+            margin-top: 2px;
+        }
+
+        .info-text h4 {
+            font-size: 12px;
+            color: #0369a1;
+            margin: 0 0 4px 0;
+        }
+
+        .info-text p {
+            font-size: 12px;
+            color: #0c4a6e;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* --- Navigation Buttons --- */
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 15px;
+            margin-top: 40px;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 25px;
+        }
+
+        .btn {
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn-back {
+            background: white;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .btn-continue {
+            background: #93e0ff; /* Light blue from image */
+            color: white;
+        }
+
+        /* --- Page Footer --- */
+        .page-footer {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .footer-secure {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="progress-header">
+        <div class="step-info">
+            <h2>Diagnostic Progress</h2>
+            <p>Step 1 of 5</p>
+        </div>
+        <div class="percent">20% Completed</div>
+    </div>
+    <div class="progress-bar-bg">
+        <div class="progress-bar-fill"></div>
+    </div>
+
+    <div class="card">
+        <h1>What is your current academic level?</h1>
+        <p class="subtitle">Select the highest level of education you have completed or are currently pursuing</p>
+
+        <div class="option-card">
+            <div class="icon-box"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="option-content">
+                <h3>High School / Secondary</h3>
+                <p>Currently in or recently graduated from secondary education looking for undergraduate programs.</p>
+            </div>
+        </div>
+
+        <div class="option-card">
+            <div class="icon-box"><i class="fa-solid fa-shield"></i></div>
+            <div class="option-content">
+                <h3>Bachelor's Degree</h3>
+                <p>University graduate seeking post-graduate specialization, Master's.</p>
+            </div>
+        </div>
+
+        <div class="option-card">
+            <div class="icon-box"><i class="fa-solid fa-bullseye"></i></div>
+            <div class="option-content">
+                <h3>Master's or Higher</h3>
+                <p>Advanced degree holder looking for PhD, research fellowships, or executive education.</p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <i class="fa-solid fa-circle-info"></i>
+            <div class="info-text">
+                <h4>Why we ask this:</h4>
+                <p>Your academic background allows our AI to filter out programs that don't match your eligibility criteria, saving you hours of research.</p>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="btn btn-back"><i class="fa-solid fa-chevron-left"></i> Back</button>
+            <button class="btn btn-continue">Continue <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <div class="page-footer">
+        <p class="footer-secure"><i class="fa-solid fa-shield-halved"></i> Your responses are encrypted and used only for program matching.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Need Help?</a>
+            <a href="#">How it Works</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --primary-blue: #32b5f7;
+  --primary-blue-dark: #2196d9;
+  --light-blue: #e0f2fe;
+  --lighter-blue: #f0f9ff;
+  --text-dark: #1a1a1a;
+  --text-medium: #374151;
+  --text-muted: #6b7280;
+  --border-color: #e5e7eb;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --success-green: #22c55e;
+  --info-blue: #0369a1;
+  --info-bg: #f0f9ff;
+  --info-border: #bae6fd;
+}
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(50, 181, 247, 0.3) transparent;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-page);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(50, 181, 247, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(50, 181, 247, 0.5);
+}
+
+/* Progress bar animation */
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+.progress-animate {
+  animation: progress-fill 0.5s ease-out;
+}
+
+/* Option card hover effect */
+.option-card {
+  transition: all 0.2s ease;
+}
+
+.option-card:hover {
+  border-color: var(--primary-blue);
+  background-color: var(--lighter-blue);
+}
+
+.option-card.selected {
+  border-color: var(--primary-blue);
+  background-color: var(--light-blue);
+  box-shadow: 0 0 0 3px rgba(50, 181, 247, 0.15);
+}
+
+/* Button styles */
+.btn-primary {
+  background: linear-gradient(135deg, #32b5f7 0%, #22a5e7 100%);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2aa3e5 0%, #1995d7 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(50, 181, 247, 0.3);
+}
+
+.btn-secondary {
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+/* Card shadow */
+.card-shadow {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+/* Slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+}
+
+input[type="range"]::-webkit-slider-track {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #32b5f7, #22a5e7);
+  margin-top: -9px;
+  box-shadow: 0 2px 8px rgba(50, 181, 247, 0.4);
+  transition: transform 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #32b5f7, #22a5e7);
+  border: none;
+  box-shadow: 0 2px 8px rgba(50, 181, 247, 0.4);
+}
+
+/* Text area focus */
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(50, 181, 247, 0.15);
+}
+
+/* Animation for page transitions */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* AI Analysis Content Styling */
+.ai-analysis {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #374151;
+}
+
+.ai-analysis > *:first-child {
+  margin-top: 0 !important;
+}
+
+.ai-analysis > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Better table styling */
+.ai-analysis table {
+  font-size: 13px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ai-analysis table th {
+  background: linear-gradient(to right, #32b5f7, #0ea5e9);
+  color: white;
+  font-weight: 600;
+  padding: 12px 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ai-analysis table td {
+  padding: 12px 16px;
+  vertical-align: top;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.ai-analysis table tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.ai-analysis table tr:hover {
+  background-color: #eff6ff;
+}
+
+/* List styling */
+.ai-analysis ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 1rem 0;
+}
+
+.ai-analysis ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 1rem 0;
+}
+
+/* Nested lists */
+.ai-analysis li > ul,
+.ai-analysis li > ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  margin-left: 1rem;
+}
+
+/* Links */
+.ai-analysis a {
+  color: #32b5f7;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+.ai-analysis a:hover {
+  color: #0ea5e9;
+  text-decoration-style: solid;
+}
+
+/* Code blocks */
+.ai-analysis pre {
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+
+.ai-analysis code {
+  font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
+  font-size: 13px;
+}
+
+/* Inline code */
+.ai-analysis p code,
+.ai-analysis li code {
+  background: #f0f9ff;
+  color: #32b5f7;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* Blockquotes */
+.ai-analysis blockquote {
+  font-style: normal;
+  margin: 1.5rem 0;
+}
+
+.ai-analysis blockquote p {
+  margin: 0;
+}
+
+/* Horizontal rules */
+.ai-analysis hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #e5e7eb, transparent);
+  margin: 2rem 0;
+}
+
+/* Strong emphasis */
+.ai-analysis strong {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* Better paragraph spacing */
+.ai-analysis p + p {
+  margin-top: 1rem;
+}
+
+/* Headers after content */
+.ai-analysis p + h2,
+.ai-analysis ul + h2,
+.ai-analysis ol + h2,
+.ai-analysis table + h2 {
+  margin-top: 2rem;
+}
+
+.ai-analysis p + h3,
+.ai-analysis ul + h3,
+.ai-analysis ol + h3 {
+  margin-top: 1.5rem;
+}

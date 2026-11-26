@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMonde - Create Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #32b5f7;
+            --text-dark: #1a1a1a;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --error-red: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: #000; /* Matching your dark background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: #fff;
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .eye-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        /* Password Requirements */
+        .requirements {
+            margin-top: 15px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .requirement {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .requirement i {
+            margin-right: 8px;
+            font-size: 14px;
+            color: #d1d5db;
+        }
+
+        /* Strength Meter */
+        .strength-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 800;
+            color: #4b5563;
+            margin: 15px 0 5px 0;
+            text-transform: uppercase;
+        }
+
+        .strength-bars {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .bar {
+            height: 4px;
+            background: #f3f4f6;
+            border-radius: 2px;
+        }
+
+        .bar.active {
+            background: var(--error-red); /* Matches your image's current state */
+        }
+
+        /* Button */
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .signin-text {
+            text-align: center;
+            font-size: 14px;
+            margin-top: 20px;
+            color: var(--text-muted);
+        }
+
+        .signin-text a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Footer Encryption */
+        .encryption-divider {
+            margin-top: 40px;
+            border-top: 1px solid #f3f4f6;
+            position: relative;
+            text-align: center;
+        }
+
+        .encryption-label {
+            position: relative;
+            top: -10px;
+            background: white;
+            padding: 0 15px;
+            font-size: 10px;
+            font-weight: 800;
+            color: #9ca3af;
+            letter-spacing: 1px;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .badge {
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer-terms {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 25px 0 10px 0;
+    line-height: 1.6;
+    padding: 0 10px;
+}
+
+.footer-terms a {
+    color: var(--text-dark);
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.footer-terms a:hover {
+    color: var(--primary-blue);
+}
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Create your account</h1>
+    <p class="subtitle">Join EduMonde to find your ideal academic path powered by AI.</p>
+
+    <form>
+        <div class="form-group">
+            <label>Work or Personal Email</label>
+            <input type="email" placeholder="name@example.com">
+        </div>
+
+        <div class="form-group">
+            <label>Create Password</label>
+            <div class="input-container">
+                <input type="password" placeholder="Enter strong password">
+                <i class="fa-regular fa-eye eye-icon"></i>
+            </div>
+
+            <ul class="requirements">
+                <li class="requirement"><i class="fa-regular fa-circle-check"></i> At least 8 characters</li>
+                <li class="requirement"><i class="fa-regular fa-circle-check"></i> One uppercase letter</li>
+                <li class="requirement"><i class="fa-regular fa-circle-check"></i> One numerical digit</li>
+            </ul>
+
+            <div class="strength-header">
+                <span>Security Strength</span>
+                <span>Enter Password</span>
+            </div>
+            <div class="strength-bars">
+                <div class="bar active"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" placeholder="Repeat your password">
+        </div>
+
+        <button type="submit" class="btn-submit">
+            Create Account <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </form>
+
+<p class="signin-text">Already have an account? <a href="#">Sign in here</a></p>
+
+    
+
+    <div class="encryption-divider">
+        <span class="encryption-label">SECURE ENCRYPTION</span>
+    </div>
+
+    <div class="badges">
+        <div class="badge">
+            <i class="fa-solid fa-shield-halved"></i> 256-bit SSL Protected
+        </div>
+        <div class="badge">
+            <i class="fa-solid fa-lock"></i> GDPR Compliant
+        </div>
+    </div>
+    <p class="footer-terms">
+        By creating an account, you agree to EduMonde's <a href="#">Terms of Service</a> 
+        and <a href="#">Privacy Policy</a>. Your data is encrypted and used only for AI personalization.
+    </p>
+</div>
+
+</body>
+</html>

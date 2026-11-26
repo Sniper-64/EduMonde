@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMonde - M.S. in AI for Business Strategy</title>
+    <style>
+        /* CSS STYLES */
+        :root {
+            --primary-blue: #00a3e0;
+            --dark-blue: #0077a3;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --bg-light: #f7fafc;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            color: var(--text-main);
+            background-color: #fff;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+        }
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 800;
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+        }
+
+        /* Layout Grid */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        /* Hero Content */
+        .breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        .badge-tech { background: #ebf8ff; color: #2b6cb0; }
+        .badge-verified { background: #f0fff4; color: #2f855a; }
+
+        h1 { font-size: 2.2rem; margin: 15px 0; line-height: 1.2; }
+        .meta-info { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 30px; }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        .f-card {
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        .f-card strong { display: block; color: var(--primary-blue); margin-bottom: 5px; }
+
+        /* Curriculum Section */
+        .curriculum-item {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            padding: 15px;
+            background: var(--bg-light);
+        }
+
+        /* Sidebar Card */
+        .sticky-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            position: sticky;
+            top: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .price-tag { font-size: 1.8rem; font-weight: 800; margin: 10px 0; }
+        .price-tag small { font-size: 0.9rem; color: var(--text-muted); font-weight: 400; }
+        
+        .btn-primary {
+            display: block;
+            width: 100%;
+            background: var(--primary-blue);
+            color: white;
+            text-align: center;
+            padding: 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+        .btn-outline {
+            display: block;
+            width: 100%;
+            border: 1px solid var(--border);
+            text-align: center;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--text-main);
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Instructor Section */
+        .instructor-flex {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .inst-card { text-align: center; flex: 1; }
+        .inst-card img { width: 80px; height: 80px; border-radius: 50%; background: #eee; }
+        .inst-card h4 { margin: 10px 0 2px 0; font-size: 0.95rem; }
+        .inst-card p { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .main-layout { grid-template-columns: 1fr; }
+            .sticky-card { position: relative; top: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <div class="logo">EduMonde</div>
+            <div style="font-size: 0.9rem;">Alex Johnson <span style="color:var(--primary-blue)">▼</span></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-layout">
+            
+            <section>
+                <div class="breadcrumb">Home > Programs > M.S. in AI for Business</div>
+                
+                <div class="badge badge-tech">Technology & Data</div>
+                <div class="badge badge-verified">✓ Verified Institution</div>
+
+                <h1>M.S. in Artificial Intelligence for Business Strategy</h1>
+                <div class="meta-info">Global Institute of Technology • 100% Online • Global Accreditation</div>
+
+                <h3>Program Overview</h3>
+                <p>A rigorous, interdisciplinary program designed to bridge the gap between technical AI capabilities and strategic business leadership. Prepare for the leadership roles of tomorrow.</p>
+
+                <div class="features-grid">
+                    <div class="f-card"><strong>Dual Certification</strong> MS Degree + Executive Leadership Certificate.</div>
+                    <div class="f-card"><strong>Expert Mentorship</strong> Weekly 1-on-1 sessions with AI leads.</div>
+                    <div class="f-card"><strong>Accelerated Path</strong> Flexible pacing; completion in 12 months.</div>
+                    <div class="f-card"><strong>Career Guarantee</strong> Job placement assistance included.</div>
+                </div>
+
+                <h3>Curriculum Highlights</h3>
+                <div class="curriculum-item">
+                    <strong>Semester 1: Foundation of Intelligent Systems</strong>
+                    <ul style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
+                        <li>Introduction to Machine Learning Frameworks</li>
+                        <li>Python for Advanced Data Analytics</li>
+                    </ul>
+                </div>
+                <div class="curriculum-item"><strong>Semester 2: Advanced AI Architectures</strong></div>
+
+                <h3 style="margin-top:40px;">Learn From The Best</h3>
+                <div class="instructor-flex">
+                    <div class="inst-card">
+                        <img src="https://via.placeholder.com/80" alt="Dr. Chen">
+                        <h4>Dr. Sarah Chen</h4>
+                        <p>Former Head of AI @ TechGiant</p>
+                    </div>
+                    <div class="inst-card">
+                        <img src="https://via.placeholder.com/80" alt="Prof. Ross">
+                        <h4>Prof. Michael Ross</h4>
+                        <p>Director of Data Ethics</p>
+                    </div>
+                </div>
+            </section>
+
+            <aside>
+                <div class="sticky-card">
+                    <span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold;">SCHOLARSHIPS OPEN</span>
+                    <div class="price-tag">1499 DT <small>Total Cost</small></div>
+                    
+                    <div style="font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 15px;">
+                        <div style="margin-bottom: 8px;"><strong>Duration:</strong> 18 Months</div>
+                        <div style="margin-bottom: 8px;"><strong>Next Intake:</strong> October 15, 2024</div>
+                        <div style="margin-bottom: 8px;"><strong>Financing:</strong> Starts at 82 DT/mo</div>
+                    </div>
+
+                    <div style="background: #fffaf0; border: 1px solid #feebc8; padding: 12px; border-radius: 6px; margin-top: 20px; font-size: 0.8rem;">
+                        <strong>High Intensity Program</strong><br>
+                        15-20 hours/week recommended.
+                    </div>
+
+                    <a href="#" class="btn-primary">Enroll Now</a>
+                    <a href="#" class="btn-outline">Book Advisor Call</a>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <footer style="margin-top: 100px; padding: 40px 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.8rem;">
+        © 2024 EduMonde. All rights reserved.
+    </footer>
+
+</body>
+</html>

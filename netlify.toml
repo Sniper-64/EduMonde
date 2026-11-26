@@ -1,0 +1,5 @@
+# Netlify reads this when you connect the GitHub repo.
+# Functions in netlify/functions are deployed automatically (chat.mts serves /api/chat).
+[build]
+  command = "npm run build"
+  publish = "dist"

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+.claude/
+
+# old duplicate copies kept locally only
+_old/
+# large demo videos (>25 MB) - upload to a GitHub Release or YouTube instead
+media/*.mp4
